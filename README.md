@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trama — landing lead-gen
 
-## Getting Started
+Landing de una sola ruta (`/`) para **Trama**: consultoría de alto ticket empaquetada como catálogo de agentes de IA modulares + complementos + packs por industria.
 
-First, run the development server:
+**Tagline:** Agentes de IA modulares que se tejen a tu operación.
+
+KPI: pedido de **diagnóstico / cotización**. Idioma: español LATAM. ICP: dueño de PyME.
+
+## Stack
+
+- Next.js App Router + TypeScript
+- Tailwind CSS v4 + tokens Visual DNA (neo-brutal)
+- shadcn-style UI primitives (Button, Badge)
+- motion + lucide-react
+- Vitest (filtro de catálogo + validación de form)
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Secciones (`/`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Announcement banner (dismissible)
+2. Nav + anclas
+3. Hero
+4. Trust (sin logos falsos)
+5. Cómo funciona (`#como-funciona`)
+6. Agentes filtrables (`#agentes`)
+7. Complementos
+8. Packs (`#packs`)
+9. Proceso (`#proceso`)
+10. Form diagnóstico (`#diagnostico`)
+11. Footer
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Seams de test
 
-## Learn More
+- `src/lib/catalog/filter.ts` — items + tag → visibles
+- `src/lib/form/validate.ts` — valores → errores / canSubmit
 
-To learn more about Next.js, take a look at the following resources:
+## Spec
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Canónica en el repo de clase: `vibecoding-clase/docs/issues/0001-trama-landing-spec.md`

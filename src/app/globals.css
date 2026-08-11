@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Visual DNA — Trama */
+  --canvas: 247 244 239;
+  --section: 234 229 222;
+  --ink: 40 41 42;
+  --border: 20 2 6;
+  --pink: 255 97 131;
+  --green: 56 242 97;
+  --yellow: 255 184 53;
+  --background: rgb(var(--canvas));
+  --foreground: rgb(var(--ink));
 }
 
 @theme inline {
+  --color-canvas: rgb(var(--canvas));
+  --color-section: rgb(var(--section));
+  --color-ink: rgb(var(--ink));
+  --color-border: rgb(var(--border));
+  --color-pink: rgb(var(--pink));
+  --color-green: rgb(var(--green));
+  --color-yellow: rgb(var(--yellow));
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-neo: 6px 6px 0 0 rgb(var(--border));
+  --shadow-neo-sm: 3px 3px 0 0 rgb(var(--border));
+  --shadow-neo-hover: 2px 2px 0 0 rgb(var(--border));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--pink));
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-label {
+    font-family: var(--font-label);
+  }
+
+  .label-ui {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .border-hard {
+    border: 2px solid rgb(var(--border));
+  }
+
+  .shadow-neo {
+    box-shadow: 6px 6px 0 0 rgb(var(--border));
+  }
+
+  .shadow-neo-sm {
+    box-shadow: 3px 3px 0 0 rgb(var(--border));
+  }
+
+  .shadow-neo-hover {
+    box-shadow: 2px 2px 0 0 rgb(var(--border));
+  }
 }
